@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitapİste | İskenderun Teknik Üniversitesi</title>
+<style>
+*{box-sizing:border-box}
+:root{--bordo:#7B1E2E;--bordo-d:#4E1019;--bordo-acik:#F4E3E6;--white:#fff;--black:#000;--bg:#fff;--card:#fff;--line:#E3E3E3;--muted:#333}
+body{margin:0;background:var(--bg);color:var(--black);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 5%;background:var(--white);border-bottom:3px solid var(--bordo)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}
+.brand-logo{height:56px;background:var(--white);border-radius:10px;padding:3px 6px}
+.sub{font-size:.72rem;color:var(--black);letter-spacing:.3px;margin-top:4px}
+.links,.auth{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.links button{background:none;border:none;color:var(--black);font-size:.95rem;padding:8px 10px;cursor:pointer;border-radius:6px}
+.links button:hover,.links button.active{color:var(--bordo);border-bottom:2px solid var(--bordo)}
+.user{color:var(--black);font-size:.9rem;font-weight:600}
+.uni-logo{height:60px;width:60px;object-fit:contain;background:var(--white);border-radius:50%;padding:3px;border:2px solid var(--bordo)}
+
+/* BUTTONS */
+.btn{border:2px solid var(--bordo);background:var(--bordo);color:var(--white);padding:9px 16px;border-radius:6px;cursor:pointer;font-weight:600;font-size:.95rem}
+.btn:hover{background:var(--bordo-d);border-color:var(--bordo-d)}
+.btn.ghost{background:transparent;color:var(--bordo);border-color:var(--bordo)}
+.btn.ghost:hover{background:var(--bordo);color:var(--white)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+/* PAGES */
+.page{display:none;padding:40px 5%;max-width:1200px;margin:0 auto}
+.page.active{display:block}
+.hero{padding:60px 30px;text-align:center;border-radius:16px;background:var(--white);border:2px solid var(--bordo);margin-bottom:40px}
+.hero h1{font-size:2.6rem;margin:0 0 12px;color:var(--black)}
+.hero h1 span{color:var(--bordo)}
+.hero p{color:var(--black);max-width:600px;margin:0 auto;line-height:1.6}
+.section-title{font-size:2rem;margin:0 0 24px;border-left:6px solid var(--bordo);padding-left:14px;color:var(--black)}
+
+/* BOOK CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--bordo);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.card:hover{border-color:var(--bordo);transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.1)}
+.card h3{margin:0;font-size:1.15rem;color:var(--black)}
+.author{color:var(--muted);margin:0;font-size:.9rem}
+.badge{align-self:flex-start;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--black);color:var(--white)}
+.badge.out{background:var(--bordo)}
+.info{font-size:.85rem;color:var(--black);margin:0;line-height:1.5}
+.info strong{color:var(--bordo)}
+
+/* FORMS */
+.box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px;max-width:480px;margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+label{display:block;margin:12px 0 6px;color:var(--black);font-size:.9rem;font-weight:600}
+input,textarea{width:100%;padding:12px;background:var(--white);border:1px solid #bbb;color:var(--black);border-radius:6px;font-size:1rem;font-family:inherit}
+textarea{resize:vertical;min-height:180px}
+input:focus,textarea:focus{outline:none;border-color:var(--bordo);box-shadow:0 0 0 2px var(--bordo-acik)}
+.msg{min-height:20px;margin-top:12px;color:var(--bordo);font-size:.9rem;font-weight:600}
+.switch{text-align:center;margin-top:16px;color:var(--black);font-size:.9rem}
+.switch a{color:var(--bordo);cursor:pointer;font-weight:700}
+
+/* PROFILE */
+.profile-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--bordo);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800}
+.profile-head h3{margin:0 0 4px;font-size:1.2rem;color:var(--black)}
+.profile-head p{margin:0;color:var(--muted);font-size:.9rem}
+.sub-title{margin:22px 0 8px;color:var(--bordo);font-size:1rem;font-weight:700}
+ul.plist{padding-left:20px;line-height:2;margin:0;color:var(--black)}
+ul.plist li{margin-bottom:6px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal .box{width:100%;max-width:420px;border-top:4px solid var(--bordo)}
+.modal .close{position:absolute;top:8px;right:14px;background:none;border:none;color:var(--black);font-size:1.6rem;cursor:pointer}
+
+/* CALENDAR */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.cal-title{font-weight:700;text-align:center;font-size:1.05rem;color:var(--black)}
+.nav-arrow{background:var(--bordo);color:var(--white);border:none;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:1rem;font-weight:700}
+.nav-arrow:disabled{opacity:.3;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.wd{text-align:center;color:var(--black);font-size:.75rem;font-weight:700;padding:4px 0}
+.day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:.9rem;user-select:none;color:var(--black)}
+.day:hover:not(.dis):not(.booked){border-color:var(--bordo)}
+.day.dis{opacity:.3;cursor:not-allowed}
+.day.booked{background:#ddd;text-decoration:line-through;color:#666;cursor:not-allowed}
+.day.range{background:var(--bordo-acik);border-color:var(--bordo-acik)}
+.day.sel{background:var(--bordo);border-color:var(--bordo);color:var(--white);font-weight:700}
+.day.empty{background:none;border:none;cursor:default}
+.legend{color:var(--muted);font-size:.78rem;margin:10px 0 0;line-height:1.5}
+
+/* ABOUT */
+.about-block{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--bordo);padding:18px 22px;border-radius:8px;margin-bottom:16px}
+.about-block h3{margin:0 0 8px;color:var(--bordo)}
+.about-block p{margin:0;line-height:1.6;color:var(--black)}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--bordo);color:var(--white);padding:12px 20px;border-radius:8px;transition:.35s;z-index:200;font-weight:600;max-width:90%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--black);font-size:.8rem;padding:30px;border-top:3px solid var(--bordo);margin-top:40px;text-align:center}
+.footer-logo{height:70px;width:70px;object-fit:contain;background:var(--white);border-radius:50%;padding:4px;border:2px solid var(--bordo)}
+
+@media(max-width:600px){.hero h1{font-size:1.9rem}.hero{padding:40px 18px}.brand-logo{height:46px}.uni-logo{height:48px;width:48px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand" data-page="home">
+    <img class="brand-logo" src="kitapiste-logo.png" alt="Kitapİste logosu">
+    <div class="sub">İskenderun Teknik Üniversitesi</div>
+  </div>
+  <div class="links">
+    <button data-page="home" class="active">Kitaplar</button>
+    <button data-page="add">Kitap Ekle</button>
+    <button data-page="profile">Profilim</button>
+    <button data-page="complaint">Şikayetim var</button>
+    <button data-page="about">Hakkında</button>
+  </div>
+  <div class="auth" id="authArea"></div>
+  <img class="uni-logo" src="iskenderun-teknik-logo.png" alt="İskenderun Teknik Üniversitesi logosu">
+</nav>
+
+<main>
+  <!-- ANA SAYFA -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <h1>Kitabını <span>paylaş</span>, kitabı <span>ödünç al</span></h1>
+      <p>Kitabın nerede olduğunu aramak yerine buradan bak, kimde olduğunu gör. Kitap ekle, tarih seç, kirala.</p>
+    </div>
+    <h2 class="section-title">Kitaplar</h2>
+    <div class="grid" id="bookGrid"></div>
+  </section>
+
+  <!-- KİTAP EKLE -->
+  <section class="page" id="page-add">
+    <h2 class="section-title">Kitap Ekle</h2>
+    <form class="box" id="addForm">
+      <label>Kitap adı</label>
+      <input id="bTitle" autocomplete="off">
+      <label>Yazar</label>
+      <input id="bAuthor" autocomplete="off">
+      <label>Basım yılı (isteğe bağlı)</label>
+      <input id="bYear" maxlength="4" inputmode="numeric" autocomplete="off">
+      <button class="btn" style="width:100%;margin-top:18px">Kitabı Ekle</button>
+      <div class="msg" id="addMsg"></div>
+    </form>
+  </section>
+
+  <!-- PROFİLİM -->
+  <section class="page" id="page-profile">
+    <h2 class="section-title">Profilim</h2>
+    <div class="box" id="profileBox" style="max-width:700px"></div>
+  </section>
+
+  <!-- ŞİKAYETİM VAR -->
+  <section class="page" id="page-complaint">
+    <h2 class="section-title">Şikayetim var</h2>
+    <form class="box" id="complaintForm" style="max-width:700px">
+      <label>Şikayetinizi yazın</label>
+      <textarea id="cText" placeholder="Sorununuzu, şikayetinizi ya da önerinizi buraya yazabilirsiniz..."></textarea>
+      <button class="btn" style="width:100%;margin-top:18px">Gönder</button>
+      <div class="msg" id="cMsg"></div>
+    </form>
+  </section>
+
+  <!-- HAKKINDA -->
+  <section class="page" id="page-about">
+    <h2 class="section-title">Hakkında</h2>
+    <div class="about-block">
+      <h3>Girişimimiz</h3>
+      <p>Kitap ödünç alınan ve kitap eklenen bir web sitesi.</p>
+    </div>
+    <div class="about-block">
+      <h3>Kimin için?</h3>
+      <p>İskenderun Teknik öğrencileri.</p>
+    </div>
+    <div class="about-block">
+      <h3>Çözdüğümüz sorun</h3>
+      <p>Bu kitap nerede diye bakacağına burdan bak, kimde olduğunu gör.</p>
+    </div>
+    <div class="about-block">
+      <h3>Amacımız ve vizyonumuz</h3>
+      <p>Öğrencilerimizin kitapları daha kolay bi şekilde bulabilmesi ve öğrencilere kitap paylaşabilmesi.</p>
+    </div>
+    <div class="about-block">
+      <h3>Ekibimiz</h3>
+      <p>Dört kişilik girişimci öğrenci ekibi olarak bu projeyi birlikte geliştiriyoruz.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img class="footer-logo" src="iskenderun-teknik-logo.png" alt="İskenderun Teknik Üniversitesi logosu">
+  <div>© 2026 Kitapİste · İskenderun Teknik Üniversitesi Girişimci Öğrenci Projesi</div>
+</footer>
+
+<!-- GİRİŞ / KAYDOL MODALI -->
+<div class="modal" id="authModal">
+  <div class="box">
+    <button class="close" id="authClose">&times;</button>
+    <h2 id="authTitle" style="margin-top:0">Giriş Yap</h2>
+    <form id="authForm">
+      <div id="nameFields" style="display:none">
+        <label>Ad</label>
+        <input id="sFirst" autocomplete="given-name">
+        <label>Soyad</label>
+        <input id="sLast" autocomplete="family-name">
+      </div>
+      <label>Öğrenci numarası (9 haneli)</label>
+      <input id="sNo" inputmode="numeric" maxlength="9" autocomplete="username">
+      <label>Şifre</label>
+      <input id="sPw" type="password" autocomplete="current-password">
+      <button class="btn" id="authSubmit" style="width:100%;margin-top:18px">Giriş Yap</button>
+      <div class="msg" id="authMsg"></div>
+    </form>
+    <div class="switch" id="authSwitch"></div>
+  </div>
+</div>
+
+<!-- ÖDÜNÇ AL (TAKVİM) MODALI -->
+<div class="modal" id="rentModal">
+  <div class="box">
+    <button class="close" id="rentClose">&times;</button>
+    <h2 style="margin-top:0">Ödünç Al</h2>
+    <p id="rentBook" style="color:var(--bordo);margin:0;font-weight:700"></p>
+    <div class="cal-head">
+      <button class="nav-arrow" id="prevM">‹</button>
+      <div class="cal-title" id="calTitle"></div>
+      <button class="nav-arrow" id="nextM">›</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <p class="legend">Bordo: seçilen aralık · Gri ve üstü çizili: kiralanmış · Geçmiş günler kapalı · En az 3, en fazla 20 gün</p>
+    <p id="rentSummary" style="margin:12px 0 0"></p>
+    <button class="btn" id="rentConfirm" disabled style="width:100%;margin-top:12px">Kiralamayı Onayla</button>
+    <div class="msg" id="rentMsg"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- AYARLAR ---------- */
+const MIN_DAYS = 3;     // en az kiralama süresi (gün)
+const MAX_DAYS = 20;    // en fazla kiralama süresi (gün)
+const MAX_AHEAD = 6;    // takvimde en fazla kaç ay ileri gidilebilir
+
+/* ---------- VERİ (tarayıcıda saklanır) ---------- */
+const seedBooks = [
+  {id:'b1', title:'Suç ve Ceza', author:'Fyodor Dostoyevski', year:'1866'},
+  {id:'b2', title:'Küçük Prens', author:'Antoine de Saint-Exupéry', year:'1943'},
+  {id:'b3', title:'Sefiller', author:'Victor Hugo', year:'1862'},
+  {id:'b4', title:'Yüzyıllık Yalnızlık', author:'Gabriel García Márquez', year:'1967'}
+];
+function load(k, d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } }
+let users      = load('kk_users', []);
+let books      = load('kk_books', seedBooks);
+let rentals    = load('kk_rentals', []);
+let complaints = load('kk_complaints', []);
+let session    = load('kk_session', null);
+function persist(){
+  localStorage.setItem('kk_users', JSON.stringify(users));
+  localStorage.setItem('kk_books', JSON.stringify(books));
+  localStorage.setItem('kk_rentals', JSON.stringify(rentals));
+  localStorage.setItem('kk_complaints', JSON.stringify(complaints));
+  localStorage.setItem('kk_session', JSON.stringify(session));
+}
+
+/* ---------- YARDIMCILAR ---------- */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const dstr = (y,m,d) => `${y}-${pad(m+1)}-${pad(d)}`;
+const todayS = () => { const t=new Date(); return dstr(t.getFullYear(), t.getMonth(), t.getDate()); };
+const fmt = s => s.split('-').reverse().join('.');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y, m-1, d); };
+const fromDate = dt => dstr(dt.getFullYear(), dt.getMonth(), dt.getDate());
+const addDays = (s, n) => { const dt = toDate(s); dt.setDate(dt.getDate()+n); return fromDate(dt); };
+const dayDiff = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
+function toast(t){
+  const el=$('toast'); el.textContent=t; el.classList.add('show');
+  clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2600);
+}
+// Giriş yapan kullanıcının ad soyadı (yoksa öğrenci numarası)
+function fullName(no){
+  const u = users.find(x => x.no===no);
+  return (u && u.name) ? u.name : no;
+}
+
+/* ---------- SAYFA GEÇİŞİ ---------- */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id==='page-'+name));
+  document.querySelectorAll('.links button').forEach(b => b.classList.toggle('active', b.dataset.page===name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function navigate(name){
+  if(name==='profile'){
+    if(!session){ toast('Profilinizi görmek için giriş yapın'); openAuth('login'); return; }
+    renderProfile();
+  }
+  showPage(name);
+}
+document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.page)));
+
+/* ---------- GİRİŞ / KAYDOL ---------- */
+let authMode = 'login';
+function openAuth(mode){
+  authMode = mode;
+  const signup = mode==='signup';
+  $('nameFields').style.display = signup ? 'block' : 'none';
+  $('authTitle').textContent  = signup ? 'Kaydol' : 'Giriş Yap';
+  $('authSubmit').textContent = signup ? 'Kaydol' : 'Giriş Yap';
+  $('authSwitch').innerHTML = signup
+    ? 'Zaten hesabın var mı? <a id="swLink">Giriş yap</a>'
+    : 'Hesabın yok mu? <a id="swLink">Kaydol</a>';
+  $('swLink').onclick = () => openAuth(signup ? 'login' : 'signup');
+  $('authForm').reset();
+  $('authMsg').textContent = '';
+  $('authModal').classList.add('open');
+  (signup ? $('sFirst') : $('sNo')).focus();
+}
+$('authClose').onclick = () => $('authModal').classList.remove('open');
+
+$('authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const no = $('sNo').value.trim();
+  const pw = $('sPw').value;
+  const err = $('authMsg');
+
+  if(authMode==='signup'){
+    const first = $('sFirst').value.trim();
+    const last  = $('sLast').value.trim();
+    if(!first || !last){ err.textContent='Ad ve soyad zorunludur.'; return; }
+    if(!/^\d{9}$/.test(no)){ err.textContent='Öğrenci numarası tam 9 haneli olmalıdır.'; return; }
+    if(pw.length < 6){ err.textContent='Şifre en az 6 karakter olmalıdır.'; return; }
+    if(users.some(u => u.no===no)){ err.textContent='Bu öğrenci numarası zaten kayıtlı.'; return; }
+    const name = `${first} ${last}`;
+    users.push({no, pw, name});
+    session = no; persist();
+    $('authModal').classList.remove('open');
+    updateAuth(); renderBooks();
+    toast(`Kaydınız oluşturuldu, hoş geldiniz ${name}!`);
+  } else {
+    if(!/^\d{9}$/.test(no)){ err.textContent='Öğrenci numarası tam 9 haneli olmalıdır.'; return; }
+    if(pw.length < 6){ err.textContent='Şifre en az 6 karakter olmalıdır.'; return; }
+    if(!users.some(u => u.no===no && u.pw===pw)){ err.textContent='Öğrenci numarası veya şifre hatalı.'; return; }
+    session = no; persist();
+    $('authModal').classList.remove('open');
+    updateAuth(); renderBooks();
+    toast('Giriş başarılı!');
+  }
+});
+
+function updateAuth(){
+  $('authArea').innerHTML = session
+    ? `<span class="user">Merhaba, ${esc(fullName(session))}</span><button class="btn ghost small" id="logoutBtn">Çıkış Yap</button>`
+    : `<button class="btn ghost small" id="loginBtn">Giriş Yap</button><button class="btn small" id="signupBtn">Kaydol</button>`;
+  if(session){
+    $('logoutBtn').onclick = () => { session=null; persist(); updateAuth(); renderBooks(); showPage('home'); toast('Çıkış yapıldı'); };
+  } else {
+    $('loginBtn').onclick  = () => openAuth('login');
+    $('signupBtn').onclick = () => openAuth('signup');
+  }
+}
+
+/* ---------- KİTAP LİSTESİ ---------- */
+function renderBooks(){
+  const t = todayS();
+  $('bookGrid').innerHTML = books.length ? books.map(b => {
+    const act = rentals.filter(r => r.bookId===b.id && r.end>=t).sort((x,y)=>x.start.localeCompare(y.start));
+    const cur = act.find(r => r.start<=t && t<=r.end);
+    const badge = cur ? '<span class="badge out">Kirada</span>' : '<span class="badge">Müsait</span>';
+    let info = '';
+    if(cur) info = `<p class="info">Kimde: <strong>${esc(cur.no)}</strong><br>İade tarihi: ${fmt(cur.end)}</p>`;
+    else if(act.length) info = `<p class="info">Sonraki kiralama: ${fmt(act[0].start)} – ${fmt(act[0].end)}<br>Kimde: <strong>${esc(act[0].no)}</strong></p>`;
+    const delBtn = (session && b.addedBy===session)
+      ? `<button class="btn ghost small" data-del="${esc(b.id)}">Sil</button>`
+      : '';
+    return `<div class="card">
+      ${badge}
+      <h3>${esc(b.title)}</h3>
+      <p class="author">${esc(b.author)}${b.year ? ' · '+esc(b.year) : ''}</p>
+      ${info}
+      <div class="card-actions">
+        <button class="btn small" data-rent="${esc(b.id)}">Ödünç Al</button>
+        ${delBtn}
+      </div>
+    </div>`;
+  }).join('') : '<p>Henüz kitap yok.</p>';
+}
+$('bookGrid').addEventListener('click', e => {
+  const rid = e.target.dataset.rent;
+  const did = e.target.dataset.del;
+  if(rid) openRent(rid);
+  if(did) deleteBook(did);
+});
+
+/* Kitap silme (yalnızca ekleyen kişi) */
+function deleteBook(id){
+  const b = books.find(x => x.id===id);
+  if(!b) return;
+  if(!confirm(`"${b.title}" kitabını silmek istiyor musunuz?`)) return;
+  books = books.filter(x => x.id!==id);
+  rentals = rentals.filter(r => r.bookId!==id);
+  persist();
+  renderBooks();
+  toast('Kitap silindi.');
+}
+
+/* ---------- KİTAP EKLE ---------- */
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title  = $('bTitle').value.trim();
+  const author = $('bAuthor').value.trim();
+  const year   = $('bYear').value.trim();
+  const msg    = $('addMsg');
+  if(!session){ msg.textContent='Kitap eklemek için giriş yapın.'; openAuth('login'); return; }
+  if(!title || !author){ msg.textContent='Kitap adı ve yazar zorunludur.'; return; }
+  if(year && !/^\d{4}$/.test(year)){ msg.textContent='Basım yılı 4 haneli olmalıdır.'; return; }
+  books.unshift({id:'b'+Date.now(), title, author, year, addedBy:session});
+  persist();
+  e.target.reset(); msg.textContent='';
+  renderBooks(); showPage('home');
+  toast('Kitap eklendi!');
+});
+
+/* ---------- PROFİLİM ---------- */
+function renderProfile(){
+  const t = todayS();
+  const myRentals = rentals.filter(r => r.no===session).sort((a,b)=>b.start.localeCompare(a.start));
+  const myBooks   = books.filter(b => b.addedBy===session);
+
+  const rentList = myRentals.length ? myRentals.map(r => {
+    const b  = books.find(x => x.id===r.bookId);
+    const st = r.end<t ? 'Tamamlandı' : (r.start<=t ? 'Aktif' : 'Yaklaşan');
+    const canRelease = r.end >= t;
+    const btn = canRelease
+      ? ` <button class="btn small" data-release="${esc(r.id)}" style="margin-left:8px">Kitabı bırak</button>`
+      : '';
+    return `<li>${esc(b ? b.title : 'Silinmiş kitap')} — ${fmt(r.start)} – ${fmt(r.end)} <em>(${st})</em>${btn}</li>`;
+  }).join('') : '<li>Henüz ödünç alınan kitap yok.</li>';
+
+  const bookList = myBooks.length
+    ? myBooks.map(b => `<li>${esc(b.title)} — ${esc(b.author)}</li>`).join('')
+    : '<li>Henüz kitap eklemediniz.</li>';
+
+  const name = fullName(session);
+  $('profileBox').innerHTML = `
+    <div class="profile-head">
+      <div class="avatar">${esc(name.charAt(0).toUpperCase())}</div>
+      <div>
+        <h3>${esc(name)}</h3>
+        <p>Öğrenci No: ${esc(session)} · İskenderun Teknik Üniversitesi</p>
+      </div>
+    </div>
+    <div class="sub-title">Ödünç aldığım kitaplar</div>
+    <ul class="plist">${rentList}</ul>
+    <div class="sub-title">Eklediğim kitaplar</div>
+    <ul class="plist">${bookList}</ul>`;
+}
+
+/* Profildeki "Kitabı bırak" butonu */
+$('profileBox').addEventListener('click', e => {
+  const id = e.target.dataset.release;
+  if(id) releaseRental(id);
+});
+
+function releaseRental(id){
+  const r = rentals.find(x => x.id===id);
+  if(!r) return;
+  const b = books.find(x => x.id===r.bookId);
+  if(!confirm(`"${b ? b.title : 'Bu kitap'}" kitabını bırakmak istiyor musunuz?`)) return;
+  rentals = rentals.filter(x => x.id!==id);
+  persist();
+  renderProfile();
+  renderBooks();
+  toast('Kitap bırakıldı, artık müsait.');
+}
+
+/* ---------- ŞİKAYET ---------- */
+$('complaintForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('cText').value.trim();
+  if(!text){ $('cMsg').textContent = 'Lütfen şikayetinizi yazın.'; return; }
+  complaints.push({id:'c'+Date.now(), no: session || 'Giriş yapılmadı', text, date: todayS()});
+  persist();
+  e.target.reset();
+  $('cMsg').textContent = '';
+  showPage('home');
+  toast('Şikayetiniz alındı, teşekkürler.');
+});
+
+/* ---------- ÖDÜNÇ AL / TAKVİM ---------- */
+let rentBookId=null, selS=null, selE=null, viewOffset=0;
+const isBooked = ds => rentals.some(r => r.bookId===rentBookId && r.start<=ds && ds<=r.end);
+
+function openRent(id){
+  if(!session){ toast('Kitap ödünç almak için giriş yapın'); openAuth('login'); return; }
+  rentBookId = id;
+  const b = books.find(x => x.id===id);
+  viewOffset = 0;
+  selS = selE = null;
+  $('rentBook').textContent = b.title;
+  $('rentMsg').textContent = '';
+  $('rentModal').classList.add('open');
+  renderCal();
+}
+
+function renderCal(){
+  const t = todayS();
+  const now = new Date();
+  const vd = new Date(now.getFullYear(), now.getMonth() + viewOffset, 1);
+  const y = vd.getFullYear(), m = vd.getMonth();
+  const n = new Date(y, m+1, 0).getDate();
+  const lead = (vd.getDay()+6) % 7; // Pazartesi'den başlat
+
+  $('calTitle').textContent = vd.toLocaleDateString('tr-TR',{month:'long', year:'numeric'});
+  $('prevM').disabled = viewOffset <= 0;
+  $('nextM').disabled = viewOffset >= MAX_AHEAD;
+
+  let h = ['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(d => `<div class="wd">${d}</div>`).join('');
+  for(let i=0;i<lead;i++) h += '<div class="day empty"></div>';
+  for(let d=1; d<=n; d++){
+    const ds = dstr(y, m, d);
+    let c = 'day';
+    if(ds < t) c += ' dis';
+    if(isBooked(ds)) c += ' booked';
+    if(selS && selE && ds>selS && ds<selE) c += ' range';
+    if(ds===selS || ds===selE) c += ' sel';
+    h += `<div class="${c}" data-day="${ds}">${d}</div>`;
+  }
+  $('cal').innerHTML = h;
+
+  if(selS && selE){
+    const len = dayDiff(selS, selE) + 1;
+    $('rentSummary').textContent = `Seçilen: ${fmt(selS)} – ${fmt(selE)} (${len} gün)`;
+  } else if(selS){
+    $('rentSummary').textContent = `Başlangıç: ${fmt(selS)} · Bitiş gününü seçin (en az ${MIN_DAYS}, en fazla ${MAX_DAYS} gün)`;
+  } else {
+    $('rentSummary').textContent = `Başlangıç gününü seçin (en az ${MIN_DAYS}, en fazla ${MAX_DAYS} gün)`;
+  }
+  $('rentConfirm').disabled = !(selS && selE);
+}
+
+$('prevM').onclick = () => { if(viewOffset>0){ viewOffset--; renderCal(); } };
+$('nextM').onclick = () => { if(viewOffset<MAX_AHEAD){ viewOffset++; renderCal(); } };
+
+$('cal').addEventListener('click', e => {
+  const el = e.target.closest('[data-day]');
+  if(!el) return;
+  const ds = el.dataset.day;
+  if(ds < todayS() || isBooked(ds)) return;
+
+  if(!selS || selE){
+    // Yeni başlangıç seç
+    selS = ds; selE = null;
+  } else if(ds < selS){
+    selS = ds;
+  } else {
+    const len = dayDiff(selS, ds) + 1;
+    if(len < MIN_DAYS){
+      $('rentMsg').textContent = `En az ${MIN_DAYS} gün kiralamalısınız.`;
+      return;
+    }
+    if(len > MAX_DAYS){
+      $('rentMsg').textContent = `En fazla ${MAX_DAYS} gün kiralayabilirsiniz.`;
+      return;
+    }
+    for(let i=0; i<len; i++){
+      if(isBooked(addDays(selS, i))){
+        $('rentMsg').textContent = 'Seçilen aralıkta kiralanmış gün var.';
+        return;
+      }
+    }
+    selE = ds;
+  }
+  $('rentMsg').textContent = '';
+  renderCal();
+});
+
+$('rentConfirm').onclick = () => {
+  if(!session || !selS || !selE) return;
+  rentals.push({id:'r'+Date.now(), bookId:rentBookId, no:session, start:selS, end:selE});
+  persist();
+  $('rentModal').classList.remove('open');
+  renderBooks();
+  toast(`Kiralama onaylandı: ${fmt(selS)} – ${fmt(selE)}`);
+};
+$('rentClose').onclick = () => $('rentModal').classList.remove('open');
+
+// Modal dışına tıklayınca kapat
+['authModal','rentModal'].forEach(id => {
+  $(id).addEventListener('click', e => { if(e.target===$(id)) $(id).classList.remove('open'); });
+});
+
+/* ---------- BAŞLAT ---------- */
+// "mahmutu siktim" kitabını listeden kaldır (ve varsa kiralamalarını)
+books = books.filter(b => !/mahmutu siktim/i.test(b.title));
+rentals = rentals.filter(r => books.some(b => b.id===r.bookId));
+persist();
+
+updateAuth();
+renderBooks();
+</script>
+</body>
+</html>
